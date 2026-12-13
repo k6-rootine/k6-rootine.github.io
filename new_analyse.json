@@ -1,5 +1,5 @@
 {
-  "nextId": 178,
+  "nextId": 182,
   "main": {
     "name": "PPrinc",
     "x": 117.41685351562501,
@@ -161,7 +161,7 @@
         "x": -652.3250074170473,
         "y": -1045,
         "hidden": false,
-        "notes": "Fait choisir le mode du cycle (Personnalisé ou Pomodoro), collecte ou confirme les durées associées (en minutes converties en secondes), puis construit le TCycle correspondant."
+        "notes": "Fait choisir le mode du cycle (Personnalisé ou Pomodoro), collecte ou confirme les durées associées, puis construit le TCycle correspondant."
       },
       {
         "id": "f134",
@@ -343,7 +343,7 @@
       },
       "x": -718.55,
       "y": 372.45,
-      "tads": "TDate = structure\n  day, month, year: Naturel\nfinstructure\n\nTForest = structure\n  speciesName: Tableau[1..MAX_SPECIES] de Chaîne\n  nbTreesGrown: Tableau[1..MAX_SPECIES] de Naturel\n  nbSpecies: Naturel\nfinstructure\n\nTUser = structure\n  name, username, description: Chaîne \n  joinDate: TDate\n  nbSessionsDone, nbCyclesDone, totalFocusTime: Naturel\n  forest: TForest\nfinstructure",
+      "tads": "TDate = structure\n  day, month, year: Naturel\nfinstructure\n\nTForest = structure\n  speciesName: Tableau[1..MAX_SPECIES] de Chaîne\n  nbTreesGrown: Tableau[1..MAX_SPECIES] de Naturel\n  nbSpecies: Naturel\nfinstructure\n\nTUser = structure\n  firstname, username, description: Chaîne\n  joinDate: TDate\n  nbSessionsDone, nbCyclesDone, totalFocusTime: Naturel\n  forest: TForest\nfinstructure",
       "functions": [
         {
           "id": "f2",
@@ -438,25 +438,25 @@
         },
         {
           "id": "f39",
-          "name": "setName",
+          "name": "setFirstname",
           "inputs": "TUser\nChaîne",
           "outputs": "TUser",
           "calls": [],
           "x": 726.3249783404493,
           "y": 306.90295085113735,
           "hidden": false,
-          "notes": "Modifie le nom affiché de l'utilisateur."
+          "notes": "Modifie le prénom de l'utilisateur."
         },
         {
           "id": "f40",
-          "name": "getName",
+          "name": "getFirstname",
           "inputs": "TUser",
           "outputs": "Chaîne",
           "calls": [],
           "x": 384.7297366809083,
           "y": 304.133350851137,
           "hidden": false,
-          "notes": "Retourne le nom affiché de l'utilisateur."
+          "notes": "Retourne le prénom de l'utilisateur."
         },
         {
           "id": "f41",
@@ -660,7 +660,7 @@
           "inputs": "TPhase\nNaturel*2",
           "outputs": "Caractère",
           "calls": [],
-          "x": 355,
+          "x": 370,
           "y": 30,
           "hidden": false,
           "notes": "Retourne le caractère affiché à une position donnée d'une phase."
@@ -671,7 +671,7 @@
           "inputs": "TPhase\nNaturel*2",
           "outputs": "TColor",
           "calls": [],
-          "x": 675,
+          "x": 760,
           "y": 30,
           "hidden": false,
           "notes": "Retourne la couleur affichée à une position donnée d'une phase."
@@ -821,7 +821,7 @@
           "x": 72.72733532872098,
           "y": 231.98011808335573,
           "hidden": false,
-          "notes": "Lit species.txt et retourne la liste des noms de toutes les espèces d'arbres disponibles."
+          "notes": "Parcourt data/trees/ (*.dat) et retourne la liste triée par ordre alphabétique des espèces d'arbres disponibles."
         },
         {
           "id": "f82",
@@ -1105,13 +1105,13 @@
           "inputs": "",
           "outputs": "TStartChoice",
           "calls": [
-            "f158",
+            "f181",
             "f159"
           ],
           "x": 40,
           "y": 45,
           "hidden": false,
-          "notes": "Affiche l'écran d'accueil et retourne le choix de l'utilisateur (importer, créer un compte, quitter)."
+          "notes": "Affiche l'écran d'accueil et retourne le choix de l'utilisateur (importer, créer un profil, quitter)."
         },
         {
           "id": "f97",
@@ -1121,7 +1121,7 @@
           "calls": [
             "f40",
             "f42",
-            "f158",
+            "f181",
             "f159"
           ],
           "x": 520,
@@ -1135,14 +1135,15 @@
           "inputs": "",
           "outputs": "Chaîne",
           "calls": [
-            "f23",
             "f158",
+            "f178",
+            "f23",
             "f159"
           ],
           "x": 1000,
           "y": 45,
           "hidden": false,
-          "notes": "Demande le nom d'utilisateur (en minuscules), vérifie qu'il existe sinon redemande jusqu'à une saisie valide ou vide."
+          "notes": "Demande le nom d'utilisateur (en minuscules, annulable par Échap), vérifie qu'il existe sinon redemande."
         },
         {
           "id": "f99",
@@ -1150,17 +1151,18 @@
           "inputs": "",
           "outputs": "Chaîne*3",
           "calls": [
+            "f158",
             "f153",
+            "f178",
             "f23",
             "f150",
             "f151",
-            "f158",
             "f159"
           ],
           "x": 1480,
           "y": 45,
           "hidden": false,
-          "notes": "Affiche le formulaire d'inscription avec validation du nom d'utilisateur et du prénom, et retourne prénom, pseudo et description."
+          "notes": "Affiche le formulaire d'inscription (annulable par Échap) avec validation du pseudo et du prénom, et retourne prénom, pseudo et description."
         },
         {
           "id": "f100",
@@ -1182,6 +1184,7 @@
             "f78",
             "f48",
             "f158",
+            "f181",
             "f159"
           ],
           "x": 1960,
@@ -1197,16 +1200,16 @@
           "calls": [
             "f37",
             "f170",
+            "f181",
             "f80",
             "f36",
-            "f157",
-            "f158",
+            "f179",
             "f159"
           ],
           "x": 40,
           "y": 200,
           "hidden": false,
-          "notes": "Affiche la liste en colonnes des espèces de la forêt et retourne l'indice de celle choisie (ou 0 si retour / forêt vide)."
+          "notes": "Affiche la liste en colonnes des espèces de la forêt et retourne l'indice choisi (ou 0 si Échap / forêt vide)."
         },
         {
           "id": "f113",
@@ -1237,8 +1240,9 @@
           "calls": [
             "f82",
             "f170",
-            "f155",
+            "f181",
             "f158",
+            "f155",
             "f159"
           ],
           "x": 1000,
@@ -1253,8 +1257,8 @@
           "outputs": "TTreeChoice\nBooléen",
           "calls": [
             "f170",
+            "f181",
             "f154",
-            "f158",
             "f159"
           ],
           "x": 1480,
@@ -1269,7 +1273,7 @@
           "outputs": "TMode",
           "calls": [
             "f170",
-            "f158",
+            "f181",
             "f159"
           ],
           "x": 1960,
@@ -1284,14 +1288,15 @@
           "outputs": "Naturel*4\nBooléen",
           "calls": [
             "f170",
-            "f157",
-            "f158",
+            "f181",
+            "f180",
+            "f179",
             "f159"
           ],
           "x": 40,
           "y": 355,
           "hidden": false,
-          "notes": "Affiche le formulaire de configuration du mode Personnalisé, fait confirmer et retourne les quatre paramètres et la confirmation."
+          "notes": "Affiche le formulaire de configuration du mode Personnalisé (minutes/secondes, annulable par Échap), fait confirmer et retourne les durées (en secondes), le nombre de sessions et la confirmation."
         },
         {
           "id": "f116",
@@ -1300,7 +1305,7 @@
           "outputs": "Booléen",
           "calls": [
             "f170",
-            "f158",
+            "f181",
             "f159"
           ],
           "x": 520,
@@ -1412,7 +1417,7 @@
             "f58",
             "f52",
             "f170",
-            "f158",
+            "f181",
             "f159"
           ],
           "x": 1960,
@@ -1535,7 +1540,7 @@
         "border": "#997404"
       },
       "x": 1478.29,
-      "y": 860,
+      "y": 780,
       "tads": "",
       "functions": [
         {
@@ -1547,7 +1552,7 @@
             "f158",
             "f159"
           ],
-          "x": 34,
+          "x": 40,
           "y": 30,
           "hidden": false,
           "notes": "Dessine le logo ASCII Rootine aux coordonnées (X, Y)."
@@ -1558,7 +1563,7 @@
           "inputs": "Entier",
           "outputs": "",
           "calls": [],
-          "x": 355,
+          "x": 460,
           "y": 30,
           "hidden": false,
           "notes": "Écrit un chiffre (0..9) ou les deux-points (-1) de l'horloge en grands caractères."
@@ -1569,18 +1574,18 @@
           "inputs": "Chaîne",
           "outputs": "Booléen",
           "calls": [],
-          "x": 675,
+          "x": 900,
           "y": 30,
           "hidden": false,
-          "notes": "Vérifie qu'un nom d'utilisateur est composé de 1 à 30 caractères alphanumériques minuscules."
+          "notes": "Vérifie qu'un nom d'utilisateur est composé de 1 à 15 caractères alphanumériques minuscules."
         },
         {
           "id": "f151",
-          "name": "isValidName",
+          "name": "isValidFirstname",
           "inputs": "Chaîne",
           "outputs": "Booléen",
           "calls": [],
-          "x": 995,
+          "x": 1340,
           "y": 30,
           "hidden": false,
           "notes": "Vérifie qu'un prénom ne contient que des lettres, espaces, tirets ou apostrophes."
@@ -1591,8 +1596,8 @@
           "inputs": "Naturel*3",
           "outputs": "Naturel",
           "calls": [],
-          "x": 1315,
-          "y": 30,
+          "x": 40,
+          "y": 170,
           "hidden": false,
           "notes": "Calcule la phase de croissance d'un arbre selon le temps écoulé (croissance linéaire jusqu'à nbPhases - 1, dernière phase pendant les 5 dernières secondes)."
         },
@@ -1602,7 +1607,7 @@
           "inputs": "Chaîne\nNaturel",
           "outputs": "",
           "calls": [],
-          "x": 34,
+          "x": 460,
           "y": 170,
           "hidden": false,
           "notes": "Écrit un texte sur plusieurs lignes sans couper les mots selon une largeur donnée."
@@ -1612,8 +1617,10 @@
           "name": "waitKeyUntil",
           "inputs": "Naturel*2",
           "outputs": "Caractère\nBooléen",
-          "calls": [],
-          "x": 355,
+          "calls": [
+            "f155"
+          ],
+          "x": 900,
           "y": 170,
           "hidden": false,
           "notes": "Attend une touche jusqu'à une échéance éventuelle en mettant à jour un compte à rebours."
@@ -1624,36 +1631,62 @@
           "inputs": "Naturel*2",
           "outputs": "Caractère*2\nBooléen",
           "calls": [],
-          "x": 675,
+          "x": 1340,
           "y": 170,
           "hidden": false,
           "notes": "Comme waitKeyUntil, mais conserve également le second code des touches spéciales (flèches)."
         },
         {
-          "id": "f156",
-          "name": "readIntegerUntil",
-          "inputs": "Chaîne\nNaturel*4",
-          "outputs": "Booléen\nNaturel",
+          "id": "f178",
+          "name": "readTextEsc",
+          "inputs": "Naturel\nChaîne\nBooléen",
+          "outputs": "Chaîne\nBooléen",
           "calls": [
-            "f154"
+            "f155"
           ],
-          "x": 995,
-          "y": 170,
+          "x": 40,
+          "y": 310,
           "hidden": false,
-          "notes": "Lit un entier borné entre minValue et maxValue avec échéance éventuelle."
+          "notes": "Lit un texte touche par touche avec possibilité d'annuler via la touche Échap."
         },
         {
-          "id": "f157",
-          "name": "readInteger",
-          "inputs": "Chaîne\nNaturel*2",
-          "outputs": "Naturel",
+          "id": "f179",
+          "name": "readIntEsc",
+          "inputs": "Naturel*2\nChaîne\nNaturel*2",
+          "outputs": "Naturel\nBooléen",
           "calls": [
-            "f156"
+            "f155"
           ],
-          "x": 1315,
-          "y": 170,
+          "x": 460,
+          "y": 310,
           "hidden": false,
-          "notes": "Lit un entier borné entre minValue et maxValue sans limite de temps."
+          "notes": "Lit un entier compris dans un intervalle à une position donnée, annulable via Échap."
+        },
+        {
+          "id": "f180",
+          "name": "readDuration",
+          "inputs": "Chaîne\nNaturel",
+          "outputs": "Naturel\nBooléen",
+          "calls": [
+            "f179"
+          ],
+          "x": 900,
+          "y": 310,
+          "hidden": false,
+          "notes": "Lit une durée en minutes et secondes (retournée en secondes), annulable via Échap."
+        },
+        {
+          "id": "f181",
+          "name": "enterCenteredArea",
+          "inputs": "Naturel",
+          "outputs": "",
+          "calls": [
+            "f158"
+          ],
+          "x": 1340,
+          "y": 310,
+          "hidden": false,
+          "notes": "Restreint l'affichage à la zone de contenu centrée horizontalement pour une largeur donnée."
         },
         {
           "id": "f158",
@@ -1661,8 +1694,8 @@
           "inputs": "Naturel*4",
           "outputs": "",
           "calls": [],
-          "x": 34,
-          "y": 310,
+          "x": 40,
+          "y": 450,
           "hidden": false,
           "notes": "Restreint l'affichage console à une zone rectangulaire du cadre."
         },
@@ -1672,8 +1705,8 @@
           "inputs": "",
           "outputs": "",
           "calls": [],
-          "x": 355,
-          "y": 310,
+          "x": 460,
+          "y": 450,
           "hidden": false,
           "notes": "Rétablit l'affichage console sur l'ensemble du cadre."
         },
@@ -1683,8 +1716,8 @@
           "inputs": "",
           "outputs": "Naturel",
           "calls": [],
-          "x": 675,
-          "y": 310,
+          "x": 900,
+          "y": 450,
           "hidden": false,
           "notes": "Retourne l'instant courant en millisecondes (GetTickCount64)."
         },
@@ -1696,14 +1729,14 @@
           "calls": [
             "f160"
           ],
-          "x": 995,
-          "y": 310,
+          "x": 1340,
+          "y": 450,
           "hidden": false,
           "notes": "Calcule l'échéance en millisecondes située dans N secondes."
         }
       ],
-      "w": 1660,
-      "h": 440
+      "w": 1760,
+      "h": 570
     }
   ],
   "arrowWidth": 0.5,
