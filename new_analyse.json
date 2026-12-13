@@ -1,0 +1,1711 @@
+{
+  "nextId": 178,
+  "main": {
+    "name": "PPrinc",
+    "x": 117.41685351562501,
+    "y": -1660,
+    "calls": [
+      "f146",
+      "f171",
+      "f177",
+      "f172"
+    ],
+    "functions": [
+      {
+        "id": "f177",
+        "name": "handleStartMenu",
+        "inputs": "",
+        "outputs": "",
+        "calls": [
+          "f170",
+          "f96",
+          "f128",
+          "f42",
+          "f2",
+          "f129",
+          "f176"
+        ],
+        "x": 117,
+        "y": -1500,
+        "hidden": false,
+        "notes": "Boucle de l'écran d'accueil : laisse l'utilisateur se connecter, créer un profil ou quitter, et lance le menu principal une fois connecté."
+      },
+      {
+        "id": "f128",
+        "name": "handleImport",
+        "inputs": "",
+        "outputs": "TUser",
+        "calls": [
+          "f2",
+          "f170",
+          "f98",
+          "f25"
+        ],
+        "x": -786.678638680683,
+        "y": -1355,
+        "hidden": false,
+        "notes": "Gère l'écran de connexion : demande le nom d'utilisateur et charge le profil correspondant (ou laisse un utilisateur vide si annulé)."
+      },
+      {
+        "id": "f129",
+        "name": "handleRegistration",
+        "inputs": "TUser",
+        "outputs": "TUser",
+        "calls": [
+          "f170",
+          "f99",
+          "f39",
+          "f41",
+          "f43",
+          "f24"
+        ],
+        "x": -413.47256467127903,
+        "y": -1355,
+        "hidden": false,
+        "notes": "Gère la création d'un nouveau profil : collecte les informations via displayRegister, puis si l'inscription n'est pas annulée, remplit et sauvegarde le TUser."
+      },
+      {
+        "id": "f176",
+        "name": "handleMainMenu",
+        "inputs": "TUser\nBooléen",
+        "outputs": "TUser\nBooléen",
+        "calls": [
+          "f170",
+          "f97",
+          "f173",
+          "f130",
+          "f131",
+          "f24",
+          "f139"
+        ],
+        "x": 117,
+        "y": -1355,
+        "hidden": false,
+        "notes": "Boucle du menu principal une fois connecté : dispatche vers le profil, la forêt, la déconnexion, la sauvegarde/sortie ou le démarrage d'une session."
+      },
+      {
+        "id": "f173",
+        "name": "handleViewProfile",
+        "inputs": "TUser",
+        "outputs": "",
+        "calls": [
+          "f170",
+          "f100"
+        ],
+        "x": -180,
+        "y": -1205,
+        "hidden": false,
+        "notes": "Affiche la page de profil de l'utilisateur et attend qu'une touche soit pressée."
+      },
+      {
+        "id": "f139",
+        "name": "runSession",
+        "inputs": "TUser",
+        "outputs": "TUser",
+        "calls": [
+          "f132",
+          "f133",
+          "f52",
+          "f134",
+          "f137",
+          "f138"
+        ],
+        "x": 117,
+        "y": -1205,
+        "hidden": false,
+        "notes": "Orchestre une session complète : choix de l'arbre, choix du mode, démarrage du cycle, boucle principale, puis bilan final."
+      },
+      {
+        "id": "f130",
+        "name": "handleViewForest",
+        "inputs": "TUser",
+        "outputs": "",
+        "calls": [
+          "f49",
+          "f112",
+          "f26",
+          "f80",
+          "f28",
+          "f113"
+        ],
+        "x": 520,
+        "y": -1205,
+        "hidden": false,
+        "notes": "Affiche la forêt de l'utilisateur, laisse choisir une espèce, puis charge et affiche cet arbre en entier jusqu'au retour."
+      },
+      {
+        "id": "f131",
+        "name": "handleLogout",
+        "inputs": "TUser",
+        "outputs": "",
+        "calls": [
+          "f24",
+          "f167"
+        ],
+        "x": 898.7184507778757,
+        "y": -1205,
+        "hidden": false,
+        "notes": "Sauvegarde le profil courant puis affiche l'écran de déconnexion avant de retourner à l'écran d'accueil."
+      },
+      {
+        "id": "f133",
+        "name": "selectMode",
+        "inputs": "",
+        "outputs": "TCycle",
+        "calls": [
+          "f114",
+          "f116",
+          "f51",
+          "f115"
+        ],
+        "x": -652.3250074170473,
+        "y": -1045,
+        "hidden": false,
+        "notes": "Fait choisir le mode du cycle (Personnalisé ou Pomodoro), collecte ou confirme les durées associées (en minutes converties en secondes), puis construit le TCycle correspondant."
+      },
+      {
+        "id": "f134",
+        "name": "startNewCycle",
+        "inputs": "TCycle",
+        "outputs": "TCycle\nTTimer",
+        "calls": [
+          "f61",
+          "f65",
+          "f67"
+        ],
+        "x": -297.4873072041239,
+        "y": -1045,
+        "hidden": false,
+        "notes": "Démarre officiellement le cycle choisi et initialise le minuteur sur la durée de la première phase (FOCUS)."
+      },
+      {
+        "id": "f137",
+        "name": "mainSessionLoop",
+        "inputs": "TTree\nTCycle\nTUser\nTTimer",
+        "outputs": "TTree\nTCycle\nTUser\nTTimer",
+        "calls": [
+          "f175",
+          "f174",
+          "f160",
+          "f166",
+          "f64",
+          "f121",
+          "f59",
+          "f122",
+          "f165",
+          "f136",
+          "f135",
+          "f164",
+          "f58",
+          "f14",
+          "f71",
+          "f73",
+          "f72",
+          "f120",
+          "f70",
+          "f119"
+        ],
+        "x": 279.4739259905961,
+        "y": -1045,
+        "hidden": false,
+        "notes": "Boucle principale d'une session : suit le temps réel, met à jour l'horloge et l'arbre, gère les actions utilisateur (pause, passer phase, changer d'arbre, confirmation d'abandon) et les fins de phase."
+      },
+      {
+        "id": "f138",
+        "name": "handleSessionEnd",
+        "inputs": "TUser\nTCycle",
+        "outputs": "TUser",
+        "calls": [
+          "f123",
+          "f60",
+          "f58",
+          "f79",
+          "f46",
+          "f24"
+        ],
+        "x": 768.6833130554129,
+        "y": -1045,
+        "hidden": false,
+        "notes": "Termine le cycle : affiche le bilan, crédite l'utilisateur d'un cycle complété si terminé proprement ou si au moins une session a été finie, puis sauvegarde son profil."
+      },
+      {
+        "id": "f135",
+        "name": "handleSessionAction",
+        "inputs": "TSessionAction\nTCycle\nTTimer\nTTree",
+        "outputs": "TSessionAction\nTCycle\nTTimer\nTTree",
+        "calls": [
+          "f71",
+          "f75",
+          "f74",
+          "f59",
+          "f63",
+          "f161",
+          "f70",
+          "f132"
+        ],
+        "x": -443.32988191664424,
+        "y": -885,
+        "hidden": false,
+        "notes": "Applique l'action détectée pendant la session (pause/reprise, quitter en pause, changer d'arbre pendant une pause avec limite de temps) puis remet l'action à NONE."
+      },
+      {
+        "id": "f136",
+        "name": "handlePhaseEnd",
+        "inputs": "TCycle\nTTimer\nTUser\nTTree\nTTree",
+        "outputs": "TCycle\nTTimer\nTUser\nTTree",
+        "calls": [
+          "f59",
+          "f50",
+          "f14",
+          "f45",
+          "f78",
+          "f47",
+          "f48",
+          "f69",
+          "f24",
+          "f62",
+          "f67",
+          "f65"
+        ],
+        "x": 250.83318467571218,
+        "y": -885,
+        "hidden": false,
+        "notes": "Si une phase FOCUS vient de se terminer, crédite l'arbre et les statistiques de l'utilisateur et sauvegarde ; passe ensuite à la phase suivante, réinitialise le minuteur et bascule sur nextTree si on entre en FOCUS."
+      },
+      {
+        "id": "f175",
+        "name": "renderSessionScreen",
+        "inputs": "TTree\nTCycle\nTTimer",
+        "outputs": "",
+        "calls": [
+          "f168",
+          "f169",
+          "f119",
+          "f174",
+          "f120",
+          "f70",
+          "f164",
+          "f59",
+          "f58",
+          "f14",
+          "f71",
+          "f121"
+        ],
+        "x": 680,
+        "y": -885,
+        "hidden": false,
+        "notes": "Dessine l'écran complet de session : bordures, arbre, horloge, statistiques et instructions."
+      },
+      {
+        "id": "f132",
+        "name": "selectTree",
+        "inputs": "Naturel",
+        "outputs": "TTree\nTTreeChoice",
+        "calls": [
+          "f81",
+          "f162",
+          "f28",
+          "f163",
+          "f113"
+        ],
+        "x": -80,
+        "y": -710,
+        "hidden": false,
+        "notes": "Fait parcourir les espèces disponibles, permet de prévisualiser et confirmer un arbre (avec gestion éventuelle d'une échéance pendant une pause), et retourne l'arbre choisi."
+      },
+      {
+        "id": "f174",
+        "name": "getDisplayedTreePhase",
+        "inputs": "TTree\nTCycle\nTTimer",
+        "outputs": "Naturel",
+        "calls": [
+          "f59",
+          "f152",
+          "f19",
+          "f68",
+          "f69"
+        ],
+        "x": 680,
+        "y": -710,
+        "hidden": false,
+        "notes": "Retourne la phase de croissance à afficher : calculée selon le temps écoulé en FOCUS, ou la phase finale pendant une pause."
+      }
+    ]
+  },
+  "units": [
+    {
+      "id": "u1",
+      "name": "UserData",
+      "role": "Stores user information and statistics.",
+      "color": {
+        "bg": "#D5F0EA",
+        "border": "#0E7C6B"
+      },
+      "x": -718.55,
+      "y": 372.45,
+      "tads": "TDate = structure\n  day, month, year: Naturel\nfinstructure\n\nTForest = structure\n  speciesName: Tableau[1..MAX_SPECIES] de Chaîne\n  nbTreesGrown: Tableau[1..MAX_SPECIES] de Naturel\n  nbSpecies: Naturel\nfinstructure\n\nTUser = structure\n  name, username, description: Chaîne \n  joinDate: TDate\n  nbSessionsDone, nbCyclesDone, totalFocusTime: Naturel\n  forest: TForest\nfinstructure",
+      "functions": [
+        {
+          "id": "f2",
+          "name": "initialiseUser",
+          "inputs": "",
+          "outputs": "TUser",
+          "calls": [
+            "f77",
+            "f35"
+          ],
+          "x": 60.2833566809081,
+          "y": 299.44949417022883,
+          "hidden": false,
+          "notes": "Construit un nouvel utilisateur vide, avec la date système du jour et une forêt initialisée vide."
+        },
+        {
+          "id": "f32",
+          "name": "getDay",
+          "inputs": "TDate",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 516.2268748473944,
+          "y": 32.89939149986562,
+          "hidden": false,
+          "notes": "Retourne le jour stocké dans une date."
+        },
+        {
+          "id": "f33",
+          "name": "getMonth",
+          "inputs": "TDate",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 861.5499887407977,
+          "y": 36.17797341650989,
+          "hidden": false,
+          "notes": "Retourne le mois stocké dans une date."
+        },
+        {
+          "id": "f34",
+          "name": "getYear",
+          "inputs": "TDate",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 1227.5547236014916,
+          "y": 35.315613955836795,
+          "hidden": false,
+          "notes": "Retourne l'année stockée dans une date."
+        },
+        {
+          "id": "f35",
+          "name": "initialiseForest",
+          "inputs": "",
+          "outputs": "TForest",
+          "calls": [],
+          "x": 41.76844000000335,
+          "y": 159.4292245744331,
+          "hidden": false,
+          "notes": "Construit une forêt vide (aucune espèce cultivée pour l'instant)."
+        },
+        {
+          "id": "f36",
+          "name": "getNbTreesGrown",
+          "inputs": "TForest\nNaturel",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 372.8889766809061,
+          "y": 159.8547200000012,
+          "hidden": false,
+          "notes": "Retourne le nombre d'arbres cultivés pour l'espèce située à un indice donné de la forêt."
+        },
+        {
+          "id": "f37",
+          "name": "getNbSpecies",
+          "inputs": "TForest",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 803.2172683404494,
+          "y": 157.7039162339799,
+          "hidden": false,
+          "notes": "Retourne le nombre d'espèces différentes déjà présentes dans la forêt."
+        },
+        {
+          "id": "f38",
+          "name": "findSpecies",
+          "inputs": "TForest\nChaîne",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 1184.1535533618164,
+          "y": 160.70692000000008,
+          "hidden": false,
+          "notes": "Recherche une espèce par son nom dans la forêt et retourne son indice (0 si elle n'y est pas encore)."
+        },
+        {
+          "id": "f39",
+          "name": "setName",
+          "inputs": "TUser\nChaîne",
+          "outputs": "TUser",
+          "calls": [],
+          "x": 726.3249783404493,
+          "y": 306.90295085113735,
+          "hidden": false,
+          "notes": "Modifie le nom affiché de l'utilisateur."
+        },
+        {
+          "id": "f40",
+          "name": "getName",
+          "inputs": "TUser",
+          "outputs": "Chaîne",
+          "calls": [],
+          "x": 384.7297366809083,
+          "y": 304.133350851137,
+          "hidden": false,
+          "notes": "Retourne le nom affiché de l'utilisateur."
+        },
+        {
+          "id": "f41",
+          "name": "setUsername",
+          "inputs": "TUser\nChaîne",
+          "outputs": "TUser",
+          "calls": [],
+          "x": 1042.0880987617427,
+          "y": 304.99779393625147,
+          "hidden": false,
+          "notes": "Modifie le nom d'utilisateur (identifiant de connexion et de sauvegarde)."
+        },
+        {
+          "id": "f42",
+          "name": "getUsername",
+          "inputs": "TUser",
+          "outputs": "Chaîne",
+          "calls": [],
+          "x": 1403.486623857367,
+          "y": 305.55263517450265,
+          "hidden": false,
+          "notes": "Retourne le nom d'utilisateur."
+        },
+        {
+          "id": "f43",
+          "name": "setUserDescription",
+          "inputs": "TUser\nChaîne",
+          "outputs": "TUser",
+          "calls": [],
+          "x": 8.913756000000046,
+          "y": 442.16333958725244,
+          "hidden": false,
+          "notes": "Modifie la description du profil."
+        },
+        {
+          "id": "f44",
+          "name": "getUserDescription",
+          "inputs": "TUser",
+          "outputs": "Chaîne",
+          "calls": [],
+          "x": 395.8226946191229,
+          "y": 446.9699164127534,
+          "hidden": false,
+          "notes": "Retourne la description du profil."
+        },
+        {
+          "id": "f45",
+          "name": "setNbSessionsDone",
+          "inputs": "TUser\nNaturel",
+          "outputs": "TUser",
+          "calls": [],
+          "x": 777.4027714788506,
+          "y": 442.0965991622925,
+          "hidden": false,
+          "notes": "Modifie le nombre total de sessions de concentration terminées par l'utilisateur."
+        },
+        {
+          "id": "f46",
+          "name": "getNbCyclesDone",
+          "inputs": "TUser",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 1353.064631076908,
+          "y": 578.6267377399915,
+          "hidden": false,
+          "notes": "Retourne le nombre total de cycles menés à leur terme par l'utilisateur."
+        },
+        {
+          "id": "f47",
+          "name": "setTotalFocusTime",
+          "inputs": "TUser\nNaturel",
+          "outputs": "TUser",
+          "calls": [],
+          "x": 20.251735587249726,
+          "y": 580.4384595872535,
+          "hidden": false,
+          "notes": "Modifie le temps total de concentration cumulé de l'utilisateur."
+        },
+        {
+          "id": "f48",
+          "name": "getTotalFocusTime",
+          "inputs": "TUser",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 475.1886328254974,
+          "y": 576.7415652382549,
+          "hidden": false,
+          "notes": "Retourne le temps total de concentration cumulé de l'utilisateur."
+        },
+        {
+          "id": "f49",
+          "name": "getForest",
+          "inputs": "TUser",
+          "outputs": "TForest",
+          "calls": [],
+          "x": 462.8363285045676,
+          "y": 740.9871180833558,
+          "hidden": false,
+          "notes": "Retourne la forêt de l'utilisateur (les espèces cultivées et leur quantité)."
+        },
+        {
+          "id": "f50",
+          "name": "addTree",
+          "inputs": "TUser\nChaîne",
+          "outputs": "TUser",
+          "calls": [
+            "f38"
+          ],
+          "x": 81.90308191664427,
+          "y": 735.8341180833557,
+          "hidden": false,
+          "notes": "Ajoute un arbre nouvellement complété à la forêt : incrémente le compteur de l'espèce si elle existe déjà, sinon l'ajoute comme nouvelle entrée."
+        },
+        {
+          "id": "f77",
+          "name": "initialiseDate",
+          "inputs": "Naturel*3",
+          "outputs": "TDate",
+          "calls": [],
+          "x": 54.813925910061016,
+          "y": 32.84211975933667,
+          "hidden": false,
+          "notes": "Construit une date à partir d'un jour, d'un mois et d'une année."
+        },
+        {
+          "id": "f78",
+          "name": "getNbSessionsDone",
+          "inputs": "TUser",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 1222.2013571702048,
+          "y": 446.0142895385207,
+          "hidden": false,
+          "notes": "Retourne le nombre total de sessions de concentration terminées par l'utilisateur."
+        },
+        {
+          "id": "f79",
+          "name": "setNbCyclesDone",
+          "inputs": "TUser\nNaturel",
+          "outputs": "TUser",
+          "calls": [],
+          "x": 934.0882139155692,
+          "y": 576.3589742545004,
+          "hidden": false,
+          "notes": "Modifie le nombre total de cycles menés à leur terme par l'utilisateur."
+        },
+        {
+          "id": "f80",
+          "name": "getForestSpeciesName",
+          "inputs": "TForest\nNaturel",
+          "outputs": "Chaîne",
+          "calls": [],
+          "x": 877.3588008379904,
+          "y": 740.3018050279428,
+          "hidden": false,
+          "notes": "Retourne le nom de l'espèce située à un indice donné de la forêt."
+        },
+        {
+          "id": "f94",
+          "name": "getJoinDate",
+          "inputs": "TUser",
+          "outputs": "TDate",
+          "calls": [],
+          "x": 1385.0073633992486,
+          "y": 737.9459822752187,
+          "hidden": false,
+          "notes": "Retourne la date d'inscription de l'utilisateur."
+        }
+      ],
+      "w": 1869.5070852686063,
+      "h": 861.4497197593366
+    },
+    {
+      "id": "u6",
+      "name": "TreeData",
+      "role": "Stores a species' information and its growth phases.",
+      "color": {
+        "bg": "#FBE7C6",
+        "border": "#A66A06"
+      },
+      "x": 1478.29,
+      "y": 391.83,
+      "tads": "TColor = (BLACK, BLUE, GREEN, CYAN, RED, MAGENTA, BROWN, LIGHT_GRAY, DARK_GRAY, LIGHT_BLUE, LIGHT_GREEN, LIGHT_CYAN, LIGHT_RED, LIGHT_MAGENTA, YELLOW, WHITE)\n\nTPhase = structure\n  elem: Tableau[1..MAX_VERTICAL][1..MAX_HORIZONTAL] de Caractère\n  colour: Tableau[1..MAX_VERTICAL][1..MAX_HORIZONTAL] de TColor\nfinstructure\n\nTTree = structure\n  speciesName, description: Chaîne\n  phase: Tableau[1..MAX_PHASE] de TPhase\n  nbPhase: Naturel\nfinstructure",
+      "functions": [
+        {
+          "id": "f12",
+          "name": "initialiseTree",
+          "inputs": "",
+          "outputs": "TTree",
+          "calls": [
+            "f7"
+          ],
+          "x": 34,
+          "y": 30,
+          "hidden": false,
+          "notes": "Construit un nouvel arbre vide (toutes ses phases sont initialisées vides)."
+        },
+        {
+          "id": "f8",
+          "name": "getElement",
+          "inputs": "TPhase\nNaturel*2",
+          "outputs": "Caractère",
+          "calls": [],
+          "x": 355,
+          "y": 30,
+          "hidden": false,
+          "notes": "Retourne le caractère affiché à une position donnée d'une phase."
+        },
+        {
+          "id": "f10",
+          "name": "getColor",
+          "inputs": "TPhase\nNaturel*2",
+          "outputs": "TColor",
+          "calls": [],
+          "x": 675,
+          "y": 30,
+          "hidden": false,
+          "notes": "Retourne la couleur affichée à une position donnée d'une phase."
+        },
+        {
+          "id": "f19",
+          "name": "getNbPhases",
+          "inputs": "TTree",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 1160,
+          "y": 30,
+          "hidden": false,
+          "notes": "Retourne le nombre total de phases de croissance que compte un arbre."
+        },
+        {
+          "id": "f7",
+          "name": "initialisePhase",
+          "inputs": "",
+          "outputs": "TPhase",
+          "calls": [],
+          "x": 34,
+          "y": 195,
+          "hidden": false,
+          "notes": "Construit une phase de croissance vide (espaces et couleur BLACK par défaut)."
+        },
+        {
+          "id": "f14",
+          "name": "getSpeciesName",
+          "inputs": "TTree",
+          "outputs": "Chaîne",
+          "calls": [],
+          "x": 370,
+          "y": 195,
+          "hidden": false,
+          "notes": "Retourne le nom de l'espèce d'un arbre."
+        },
+        {
+          "id": "f16",
+          "name": "getTreeDescription",
+          "inputs": "TTree",
+          "outputs": "Chaîne",
+          "calls": [],
+          "x": 760,
+          "y": 195,
+          "hidden": false,
+          "notes": "Retourne la description de l'espèce d'un arbre."
+        },
+        {
+          "id": "f17",
+          "name": "getPhase",
+          "inputs": "TTree\nNaturel",
+          "outputs": "TPhase",
+          "calls": [
+            "f7"
+          ],
+          "x": 1160,
+          "y": 195,
+          "hidden": false,
+          "notes": "Retourne la phase de croissance d'un arbre à un indice donné (ou une phase vide si hors bornes)."
+        }
+      ],
+      "w": 1572,
+      "h": 310
+    },
+    {
+      "id": "u22",
+      "name": "FileManager",
+      "role": "Handles file operations (load/save) for users and trees.",
+      "color": {
+        "bg": "#E1E4FA",
+        "border": "#4650B0"
+      },
+      "x": 1841.08,
+      "y": -422.10799999999995,
+      "tads": "TStringArray = Tableau de Chaîne",
+      "functions": [
+        {
+          "id": "f23",
+          "name": "userExists",
+          "inputs": "Chaîne",
+          "outputs": "Booléen",
+          "calls": [],
+          "x": 10,
+          "y": 16,
+          "hidden": false,
+          "notes": "Vérifie si un profil utilisateur existe déjà sous ce nom d'utilisateur."
+        },
+        {
+          "id": "f24",
+          "name": "saveUser",
+          "inputs": "TUser",
+          "outputs": "",
+          "calls": [
+            "f42"
+          ],
+          "x": 375.9027837524414,
+          "y": 14.658363442993162,
+          "hidden": false,
+          "notes": "Sauvegarde le profil de l'utilisateur sur le disque."
+        },
+        {
+          "id": "f25",
+          "name": "loadUser",
+          "inputs": "Chaîne",
+          "outputs": "TUser",
+          "calls": [
+            "f2",
+            "f23"
+          ],
+          "x": 690.3486386872725,
+          "y": 10.676537188526053,
+          "hidden": false,
+          "notes": "Charge depuis le disque le profil correspondant à un nom d'utilisateur (ou retourne un profil vide s'il n'existe pas)."
+        },
+        {
+          "id": "f26",
+          "name": "treeExists",
+          "inputs": "Chaîne",
+          "outputs": "Booléen",
+          "calls": [],
+          "x": 97.67728418551917,
+          "y": 116.97326029866356,
+          "hidden": false,
+          "notes": "Vérifie si les données d'une espèce d'arbre existent sur le disque."
+        },
+        {
+          "id": "f28",
+          "name": "loadTree",
+          "inputs": "Chaîne",
+          "outputs": "TTree",
+          "calls": [
+            "f26",
+            "f12"
+          ],
+          "x": 490.7440074170474,
+          "y": 118.97011808335573,
+          "hidden": false,
+          "notes": "Charge depuis le disque les données d'une espèce d'arbre (ou retourne un arbre vide si elle n'existe pas)."
+        },
+        {
+          "id": "f81",
+          "name": "getAvailableSpecies",
+          "inputs": "",
+          "outputs": "TStringArray",
+          "calls": [],
+          "x": 72.72733532872098,
+          "y": 231.98011808335573,
+          "hidden": false,
+          "notes": "Lit species.txt et retourne la liste des noms de toutes les espèces d'arbres disponibles."
+        },
+        {
+          "id": "f82",
+          "name": "getNbAvailableSpecies",
+          "inputs": "TStringArray",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 539.9807197593366,
+          "y": 233.56911808335573,
+          "hidden": false,
+          "notes": "Retourne le nombre d'espèces présentes dans le tableau passé en paramètre."
+        }
+      ],
+      "w": 1068.378183712855,
+      "h": 323.3684668777205
+    },
+    {
+      "id": "u29",
+      "name": "CycleData",
+      "role": "Stores and manages the current cycle (mode, phase, state, durations).",
+      "color": {
+        "bg": "#FAD9E2",
+        "border": "#B93B62"
+      },
+      "x": -2772.14,
+      "y": 334.25,
+      "tads": "TMode = (CUSTOM, POMODORO, NONE_MODE)\nTPhaseSession = (FOCUS, SHORT_BREAK, LONG_BREAK, NONE_PHASESESSION)\nTState = (NOT_STARTED, IN_PROGRESS, FINISHED, ABANDONED, NONE_STATE)\n\nTCycle = structure\n  mode: TMode\n  focusDuration, shortBreakDuration, longBreakDuration,\n  nbSessionsBeforeLongBreak, currentSession: Naturel\n  currentPhase: TPhaseSession\n  state: TState\nfinstructure",
+      "functions": [
+        {
+          "id": "f51",
+          "name": "initialiseCycle",
+          "inputs": "TMode\nNaturel*4",
+          "outputs": "TCycle",
+          "calls": [],
+          "x": 16,
+          "y": 16,
+          "hidden": false,
+          "notes": "Construit un nouveau cycle avec son mode et ses durées, prêt à être démarré (état NOT_STARTED, session 0, phase FOCUS)."
+        },
+        {
+          "id": "f52",
+          "name": "getMode",
+          "inputs": "TCycle",
+          "outputs": "TMode",
+          "calls": [],
+          "x": 482.1032793835493,
+          "y": 16.10274358032266,
+          "hidden": false,
+          "notes": "Retourne le mode du cycle (Personnalisé, Pomodoro ou NONE_MODE)."
+        },
+        {
+          "id": "f58",
+          "name": "getCurrentSession",
+          "inputs": "TCycle",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 638.4090855956979,
+          "y": 155.8462085595698,
+          "hidden": false,
+          "notes": "Retourne le numéro de la session de concentration en cours (0 si le cycle n'est pas démarré)."
+        },
+        {
+          "id": "f59",
+          "name": "getCurrentPhase",
+          "inputs": "TCycle",
+          "outputs": "TPhaseSession",
+          "calls": [],
+          "x": 149.35133695311657,
+          "y": 158.56073930053776,
+          "hidden": false,
+          "notes": "Retourne la phase actuelle du cycle (FOCUS, pause courte ou pause longue)."
+        },
+        {
+          "id": "f60",
+          "name": "getState",
+          "inputs": "TCycle",
+          "outputs": "TState",
+          "calls": [],
+          "x": 869.7099050622586,
+          "y": 15.279465020752877,
+          "hidden": false,
+          "notes": "Retourne l'état actuel du cycle (non démarré, en cours, terminé ou abandonné)."
+        },
+        {
+          "id": "f61",
+          "name": "startCycle",
+          "inputs": "TCycle",
+          "outputs": "TCycle",
+          "calls": [],
+          "x": 1254.5889385180642,
+          "y": 10.091429958494247,
+          "hidden": false,
+          "notes": "Démarre le cycle : passe à la session 1, à la phase FOCUS et à l'état IN_PROGRESS."
+        },
+        {
+          "id": "f62",
+          "name": "nextPhase",
+          "inputs": "TCycle",
+          "outputs": "TCycle",
+          "calls": [],
+          "x": 188.54912839354677,
+          "y": 296.2620521398925,
+          "hidden": false,
+          "notes": "Fait avancer le cycle vers sa phase suivante (FOCUS vers pause courte/longue, ou pause vers FOCUS en incrémentant currentSession)."
+        },
+        {
+          "id": "f63",
+          "name": "finishCycle",
+          "inputs": "TCycle",
+          "outputs": "TCycle",
+          "calls": [],
+          "x": 591.0408676940846,
+          "y": 289.85526069946224,
+          "hidden": false,
+          "notes": "Termine le cycle proprement (passe à l'état FINISHED)."
+        },
+        {
+          "id": "f64",
+          "name": "abandonCycle",
+          "inputs": "TCycle",
+          "outputs": "TCycle",
+          "calls": [],
+          "x": 1126.4237058447325,
+          "y": 151.4518062121486,
+          "hidden": false,
+          "notes": "Passe le cycle à l'état ABANDONED en conservant le numéro de session courant."
+        },
+        {
+          "id": "f65",
+          "name": "getCurrentPhaseDuration",
+          "inputs": "TCycle",
+          "outputs": "Naturel",
+          "calls": [
+            "f59"
+          ],
+          "x": 1020.0418529223663,
+          "y": 285.67615641967734,
+          "hidden": false,
+          "notes": "Retourne la durée de la phase actuelle du cycle (concentration, pause courte ou pause longue)."
+        }
+      ],
+      "w": 1647.555223331288,
+      "h": 390.24201085934965
+    },
+    {
+      "id": "u66",
+      "name": "TimerManager",
+      "role": "Tracks elapsed/remaining time within the current phase; pause/resume.",
+      "color": {
+        "bg": "#D6EBFB",
+        "border": "#1A72A6"
+      },
+      "x": -2690.34,
+      "y": -493.27,
+      "tads": "TTimer = structure\n  elapsedTime, duration: Naturel\n  isPaused: Booléen\nfinstructure",
+      "functions": [
+        {
+          "id": "f67",
+          "name": "initialiseTimer",
+          "inputs": "Naturel",
+          "outputs": "TTimer",
+          "calls": [],
+          "x": 16,
+          "y": 16,
+          "hidden": false,
+          "notes": "Construit un minuteur pour une durée donnée, prêt à démarrer."
+        },
+        {
+          "id": "f68",
+          "name": "getElapsedTime",
+          "inputs": "TTimer",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 525.3815349417124,
+          "y": 19.166382880860432,
+          "hidden": false,
+          "notes": "Retourne le temps déjà écoulé dans la phase en cours."
+        },
+        {
+          "id": "f69",
+          "name": "getDuration",
+          "inputs": "TTimer",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 984.186041932722,
+          "y": 16.913642880860433,
+          "hidden": false,
+          "notes": "Retourne la durée totale de la phase en cours."
+        },
+        {
+          "id": "f70",
+          "name": "getRemainingTime",
+          "inputs": "TTimer",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 30.450587733783927,
+          "y": 159.1663073532855,
+          "hidden": false,
+          "notes": "Retourne le temps restant avant la fin de la phase en cours."
+        },
+        {
+          "id": "f71",
+          "name": "isPaused",
+          "inputs": "TTimer",
+          "outputs": "Booléen",
+          "calls": [],
+          "x": 557.8945300887889,
+          "y": 158.72,
+          "hidden": false,
+          "notes": "Indique si le minuteur est actuellement en pause."
+        },
+        {
+          "id": "f72",
+          "name": "isFinished",
+          "inputs": "TTimer",
+          "outputs": "Booléen",
+          "calls": [],
+          "x": 1078.829,
+          "y": 159,
+          "hidden": false,
+          "notes": "Indique si la phase en cours est arrivée à son terme."
+        },
+        {
+          "id": "f73",
+          "name": "tick",
+          "inputs": "TTimer\nNaturel",
+          "outputs": "TTimer",
+          "calls": [
+            "f72"
+          ],
+          "x": 16,
+          "y": 315,
+          "hidden": false,
+          "notes": "Fait avancer le temps écoulé du minuteur (sans effet si en pause ou terminé)."
+        },
+        {
+          "id": "f74",
+          "name": "pauseTimer",
+          "inputs": "TTimer",
+          "outputs": "TTimer",
+          "calls": [
+            "f72"
+          ],
+          "x": 450,
+          "y": 315,
+          "hidden": false,
+          "notes": "Met le minuteur en pause."
+        },
+        {
+          "id": "f75",
+          "name": "resumeTimer",
+          "inputs": "TTimer",
+          "outputs": "TTimer",
+          "calls": [
+            "f72"
+          ],
+          "x": 900,
+          "y": 315,
+          "hidden": false,
+          "notes": "Relance un minuteur mis en pause."
+        }
+      ],
+      "w": 1572.4630910253727,
+      "h": 457.274
+    },
+    {
+      "id": "u95",
+      "name": "IHM",
+      "role": "Manages the terminal interface (via crt); display + raw input.",
+      "color": {
+        "bg": "#EAE0F7",
+        "border": "#7548AE"
+      },
+      "x": -1077.76,
+      "y": -520,
+      "tads": "TStartChoice = (IMPORT, REGISTER, QUIT_START, NONE_START)\nTMainMenuChoice = (VIEW_PROFILE, VIEW_FOREST, LOGOUT, START, QUIT_MAINMENU, NONE_MAINMENU)\nTTreeChoice = (CONFIRM_TREE, PREVIEW_TREE, CANCEL_TREE, NONE_TREECHOICE)\nTSessionAction = (TOGGLE_PAUSE, QUIT_SESSION, CHANGE_TREE, SKIP_PHASE, NONE_SESSIONACTION)\nTQuitAnswer = (QUIT_YES, QUIT_NO, QUIT_PENDING)",
+      "functions": [
+        {
+          "id": "f96",
+          "name": "displayStartMenu",
+          "inputs": "",
+          "outputs": "TStartChoice",
+          "calls": [
+            "f158",
+            "f159"
+          ],
+          "x": 40,
+          "y": 45,
+          "hidden": false,
+          "notes": "Affiche l'écran d'accueil et retourne le choix de l'utilisateur (importer, créer un compte, quitter)."
+        },
+        {
+          "id": "f97",
+          "name": "displayMainMenu",
+          "inputs": "TUser",
+          "outputs": "TMainMenuChoice",
+          "calls": [
+            "f40",
+            "f42",
+            "f158",
+            "f159"
+          ],
+          "x": 520,
+          "y": 45,
+          "hidden": false,
+          "notes": "Affiche le menu principal avec le message de bienvenue personnalisé et retourne le choix de l'utilisateur."
+        },
+        {
+          "id": "f98",
+          "name": "displayLogin",
+          "inputs": "",
+          "outputs": "Chaîne",
+          "calls": [
+            "f23",
+            "f158",
+            "f159"
+          ],
+          "x": 1000,
+          "y": 45,
+          "hidden": false,
+          "notes": "Demande le nom d'utilisateur (en minuscules), vérifie qu'il existe sinon redemande jusqu'à une saisie valide ou vide."
+        },
+        {
+          "id": "f99",
+          "name": "displayRegister",
+          "inputs": "",
+          "outputs": "Chaîne*3",
+          "calls": [
+            "f153",
+            "f23",
+            "f150",
+            "f151",
+            "f158",
+            "f159"
+          ],
+          "x": 1480,
+          "y": 45,
+          "hidden": false,
+          "notes": "Affiche le formulaire d'inscription avec validation du nom d'utilisateur et du prénom, et retourne prénom, pseudo et description."
+        },
+        {
+          "id": "f100",
+          "name": "displayProfile",
+          "inputs": "TUser",
+          "outputs": "",
+          "calls": [
+            "f94",
+            "f49",
+            "f37",
+            "f36",
+            "f42",
+            "f44",
+            "f40",
+            "f32",
+            "f33",
+            "f34",
+            "f46",
+            "f78",
+            "f48",
+            "f158",
+            "f159"
+          ],
+          "x": 1960,
+          "y": 45,
+          "hidden": false,
+          "notes": "Affiche la page de profil complète de l'utilisateur (identité, date d'inscription, statistiques, totaux d'arbres)."
+        },
+        {
+          "id": "f112",
+          "name": "displayForestOverview",
+          "inputs": "TForest",
+          "outputs": "Naturel",
+          "calls": [
+            "f37",
+            "f170",
+            "f80",
+            "f36",
+            "f157",
+            "f158",
+            "f159"
+          ],
+          "x": 40,
+          "y": 200,
+          "hidden": false,
+          "notes": "Affiche la liste en colonnes des espèces de la forêt et retourne l'indice de celle choisie (ou 0 si retour / forêt vide)."
+        },
+        {
+          "id": "f113",
+          "name": "displayTreeFull",
+          "inputs": "TTree\nNaturel",
+          "outputs": "Booléen",
+          "calls": [
+            "f168",
+            "f119",
+            "f19",
+            "f14",
+            "f16",
+            "f153",
+            "f154",
+            "f158",
+            "f159"
+          ],
+          "x": 520,
+          "y": 200,
+          "hidden": false,
+          "notes": "Affiche un arbre dans sa phase mature avec son nom et sa description, et attend une touche (ou l'expiration de deadline)."
+        },
+        {
+          "id": "f162",
+          "name": "displayTreeList",
+          "inputs": "TStringArray\nNaturel",
+          "outputs": "Naturel\nBooléen",
+          "calls": [
+            "f82",
+            "f170",
+            "f155",
+            "f158",
+            "f159"
+          ],
+          "x": 1000,
+          "y": 200,
+          "hidden": false,
+          "notes": "Permet de faire défiler les espèces disponibles avec les flèches et retourne l'indice choisi (ou 0 si retour/échéance)."
+        },
+        {
+          "id": "f163",
+          "name": "displayTreeChoice",
+          "inputs": "Chaîne\nNaturel",
+          "outputs": "TTreeChoice\nBooléen",
+          "calls": [
+            "f170",
+            "f154",
+            "f158",
+            "f159"
+          ],
+          "x": 1480,
+          "y": 200,
+          "hidden": false,
+          "notes": "Propose de confirmer l'espèce choisie, de la prévisualiser ou de revenir en arrière (avec gestion éventuelle d'une échéance)."
+        },
+        {
+          "id": "f114",
+          "name": "displayCycleModeMenu",
+          "inputs": "",
+          "outputs": "TMode",
+          "calls": [
+            "f170",
+            "f158",
+            "f159"
+          ],
+          "x": 1960,
+          "y": 200,
+          "hidden": false,
+          "notes": "Affiche le choix du mode de cycle et retourne le mode sélectionné (Pomodoro, Personnalisé ou NONE_MODE)."
+        },
+        {
+          "id": "f115",
+          "name": "displayCustomConfiguration",
+          "inputs": "",
+          "outputs": "Naturel*4\nBooléen",
+          "calls": [
+            "f170",
+            "f157",
+            "f158",
+            "f159"
+          ],
+          "x": 40,
+          "y": 355,
+          "hidden": false,
+          "notes": "Affiche le formulaire de configuration du mode Personnalisé, fait confirmer et retourne les quatre paramètres et la confirmation."
+        },
+        {
+          "id": "f116",
+          "name": "displayPomodoroConfiguration",
+          "inputs": "Naturel*4",
+          "outputs": "Booléen",
+          "calls": [
+            "f170",
+            "f158",
+            "f159"
+          ],
+          "x": 520,
+          "y": 355,
+          "hidden": false,
+          "notes": "Affiche les réglages du mode Pomodoro et demande confirmation à l'utilisateur."
+        },
+        {
+          "id": "f119",
+          "name": "renderTreeArea",
+          "inputs": "TTree\nNaturel",
+          "outputs": "",
+          "calls": [
+            "f17",
+            "f10",
+            "f8"
+          ],
+          "x": 1000,
+          "y": 355,
+          "hidden": false,
+          "notes": "Dessine la zone de l'arbre caractère par caractère et avec ses couleurs pour une phase de croissance donnée."
+        },
+        {
+          "id": "f120",
+          "name": "renderClockArea",
+          "inputs": "Naturel",
+          "outputs": "",
+          "calls": [
+            "f149",
+            "f158",
+            "f159"
+          ],
+          "x": 1480,
+          "y": 355,
+          "hidden": false,
+          "notes": "Redessine la zone de l'horloge en grands chiffres (mm:ss) avec le temps restant."
+        },
+        {
+          "id": "f164",
+          "name": "renderStatsArea",
+          "inputs": "TPhaseSession\nNaturel\nChaîne\nBooléen",
+          "outputs": "",
+          "calls": [
+            "f158",
+            "f159"
+          ],
+          "x": 1960,
+          "y": 355,
+          "hidden": false,
+          "notes": "Affiche la phase en cours, le numéro de session, l'espèce d'arbre et l'état (En cours / En pause) dans le panneau droit."
+        },
+        {
+          "id": "f121",
+          "name": "renderInstructionsArea",
+          "inputs": "TPhaseSession",
+          "outputs": "",
+          "calls": [
+            "f158",
+            "f159"
+          ],
+          "x": 40,
+          "y": 510,
+          "hidden": false,
+          "notes": "Redessine la zone des instructions à l'écran selon la phase en cours (les actions disponibles changent entre FOCUS et pause)."
+        },
+        {
+          "id": "f122",
+          "name": "pollSessionInput",
+          "inputs": "TPhaseSession",
+          "outputs": "TSessionAction",
+          "calls": [],
+          "x": 520,
+          "y": 510,
+          "hidden": false,
+          "notes": "Lit sans bloquer l'action demandée pendant une session (pause, quitter, et en pause passer la phase ou changer d'arbre)."
+        },
+        {
+          "id": "f165",
+          "name": "displayQuitConfirmation",
+          "inputs": "",
+          "outputs": "",
+          "calls": [
+            "f158",
+            "f159"
+          ],
+          "x": 1000,
+          "y": 510,
+          "hidden": false,
+          "notes": "Affiche la demande de confirmation pour quitter pendant une phase FOCUS (avertit que l'arbre va mourir)."
+        },
+        {
+          "id": "f166",
+          "name": "pollQuitConfirmation",
+          "inputs": "",
+          "outputs": "TQuitAnswer",
+          "calls": [],
+          "x": 1480,
+          "y": 510,
+          "hidden": false,
+          "notes": "Lit sans bloquer la réponse à la confirmation d'abandon (oui, non ou en attente)."
+        },
+        {
+          "id": "f123",
+          "name": "displayCycleEnd",
+          "inputs": "TCycle",
+          "outputs": "",
+          "calls": [
+            "f60",
+            "f58",
+            "f52",
+            "f170",
+            "f158",
+            "f159"
+          ],
+          "x": 1960,
+          "y": 510,
+          "hidden": false,
+          "notes": "Affiche le bilan de fin de cycle (terminé ou abandonné, mode, nombre de sessions accomplies) et attend une touche."
+        },
+        {
+          "id": "f167",
+          "name": "displayLogout",
+          "inputs": "",
+          "outputs": "",
+          "calls": [
+            "f170"
+          ],
+          "x": 40,
+          "y": 665,
+          "hidden": false,
+          "notes": "Affiche l'écran de déconnexion et attend une touche."
+        },
+        {
+          "id": "f172",
+          "name": "displayQuit",
+          "inputs": "",
+          "outputs": "",
+          "calls": [
+            "f170"
+          ],
+          "x": 520,
+          "y": 665,
+          "hidden": false,
+          "notes": "Affiche l'écran de fin du programme et attend une touche."
+        },
+        {
+          "id": "f168",
+          "name": "renderOuterBorder",
+          "inputs": "",
+          "outputs": "",
+          "calls": [],
+          "x": 1000,
+          "y": 665,
+          "hidden": false,
+          "notes": "Dessine le cadre extérieur autour de tout l'écran."
+        },
+        {
+          "id": "f169",
+          "name": "renderInnerBorder",
+          "inputs": "",
+          "outputs": "",
+          "calls": [],
+          "x": 1480,
+          "y": 665,
+          "hidden": false,
+          "notes": "Dessine les lignes de séparation intérieures de l'écran de session."
+        },
+        {
+          "id": "f170",
+          "name": "renderScreenHeader",
+          "inputs": "Chaîne",
+          "outputs": "",
+          "calls": [
+            "f148",
+            "f168"
+          ],
+          "x": 1960,
+          "y": 665,
+          "hidden": false,
+          "notes": "Efface l'écran puis dessine le logo Rootine, le cadre extérieur et le titre centré."
+        },
+        {
+          "id": "f171",
+          "name": "initialiseScreen",
+          "inputs": "",
+          "outputs": "",
+          "calls": [
+            "f159"
+          ],
+          "x": 2400,
+          "y": 665,
+          "hidden": false,
+          "notes": "Initialise la couleur par défaut, efface le terminal et rétablit la fenêtre complète."
+        }
+      ],
+      "w": 2760,
+      "h": 800
+    },
+    {
+      "id": "u145",
+      "name": "WindowsManager",
+      "role": "Sets and locks the terminal window dimensions at startup.",
+      "color": {
+        "bg": "#E8ECEF",
+        "border": "#495057"
+      },
+      "x": 1841.08,
+      "y": -760,
+      "tads": "",
+      "functions": [
+        {
+          "id": "f146",
+          "name": "lockConsoleWindow",
+          "inputs": "Naturel*2",
+          "outputs": "",
+          "calls": [],
+          "x": 40,
+          "y": 40,
+          "hidden": false,
+          "notes": "Fixe et verrouille la taille de la fenêtre du terminal (largeur, hauteur)."
+        }
+      ],
+      "w": 460,
+      "h": 170
+    },
+    {
+      "id": "u147",
+      "name": "Utilities",
+      "role": "Provides utility procedures and functions (UI helpers, validation, growth, timing).",
+      "color": {
+        "bg": "#FFF3CD",
+        "border": "#997404"
+      },
+      "x": 1478.29,
+      "y": 860,
+      "tads": "",
+      "functions": [
+        {
+          "id": "f148",
+          "name": "RootineLogo",
+          "inputs": "Naturel*2",
+          "outputs": "",
+          "calls": [
+            "f158",
+            "f159"
+          ],
+          "x": 34,
+          "y": 30,
+          "hidden": false,
+          "notes": "Dessine le logo ASCII Rootine aux coordonnées (X, Y)."
+        },
+        {
+          "id": "f149",
+          "name": "displayClockNumber",
+          "inputs": "Entier",
+          "outputs": "",
+          "calls": [],
+          "x": 355,
+          "y": 30,
+          "hidden": false,
+          "notes": "Écrit un chiffre (0..9) ou les deux-points (-1) de l'horloge en grands caractères."
+        },
+        {
+          "id": "f150",
+          "name": "isValidUsername",
+          "inputs": "Chaîne",
+          "outputs": "Booléen",
+          "calls": [],
+          "x": 675,
+          "y": 30,
+          "hidden": false,
+          "notes": "Vérifie qu'un nom d'utilisateur est composé de 1 à 30 caractères alphanumériques minuscules."
+        },
+        {
+          "id": "f151",
+          "name": "isValidName",
+          "inputs": "Chaîne",
+          "outputs": "Booléen",
+          "calls": [],
+          "x": 995,
+          "y": 30,
+          "hidden": false,
+          "notes": "Vérifie qu'un prénom ne contient que des lettres, espaces, tirets ou apostrophes."
+        },
+        {
+          "id": "f152",
+          "name": "computeGrowthPhase",
+          "inputs": "Naturel*3",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 1315,
+          "y": 30,
+          "hidden": false,
+          "notes": "Calcule la phase de croissance d'un arbre selon le temps écoulé (croissance linéaire jusqu'à nbPhases - 1, dernière phase pendant les 5 dernières secondes)."
+        },
+        {
+          "id": "f153",
+          "name": "writeWrapped",
+          "inputs": "Chaîne\nNaturel",
+          "outputs": "",
+          "calls": [],
+          "x": 34,
+          "y": 170,
+          "hidden": false,
+          "notes": "Écrit un texte sur plusieurs lignes sans couper les mots selon une largeur donnée."
+        },
+        {
+          "id": "f154",
+          "name": "waitKeyUntil",
+          "inputs": "Naturel*2",
+          "outputs": "Caractère\nBooléen",
+          "calls": [],
+          "x": 355,
+          "y": 170,
+          "hidden": false,
+          "notes": "Attend une touche jusqu'à une échéance éventuelle en mettant à jour un compte à rebours."
+        },
+        {
+          "id": "f155",
+          "name": "waitKeyCodeUntil",
+          "inputs": "Naturel*2",
+          "outputs": "Caractère*2\nBooléen",
+          "calls": [],
+          "x": 675,
+          "y": 170,
+          "hidden": false,
+          "notes": "Comme waitKeyUntil, mais conserve également le second code des touches spéciales (flèches)."
+        },
+        {
+          "id": "f156",
+          "name": "readIntegerUntil",
+          "inputs": "Chaîne\nNaturel*4",
+          "outputs": "Booléen\nNaturel",
+          "calls": [
+            "f154"
+          ],
+          "x": 995,
+          "y": 170,
+          "hidden": false,
+          "notes": "Lit un entier borné entre minValue et maxValue avec échéance éventuelle."
+        },
+        {
+          "id": "f157",
+          "name": "readInteger",
+          "inputs": "Chaîne\nNaturel*2",
+          "outputs": "Naturel",
+          "calls": [
+            "f156"
+          ],
+          "x": 1315,
+          "y": 170,
+          "hidden": false,
+          "notes": "Lit un entier borné entre minValue et maxValue sans limite de temps."
+        },
+        {
+          "id": "f158",
+          "name": "enterArea",
+          "inputs": "Naturel*4",
+          "outputs": "",
+          "calls": [],
+          "x": 34,
+          "y": 310,
+          "hidden": false,
+          "notes": "Restreint l'affichage console à une zone rectangulaire du cadre."
+        },
+        {
+          "id": "f159",
+          "name": "leaveArea",
+          "inputs": "",
+          "outputs": "",
+          "calls": [],
+          "x": 355,
+          "y": 310,
+          "hidden": false,
+          "notes": "Rétablit l'affichage console sur l'ensemble du cadre."
+        },
+        {
+          "id": "f160",
+          "name": "currentTick",
+          "inputs": "",
+          "outputs": "Naturel",
+          "calls": [],
+          "x": 675,
+          "y": 310,
+          "hidden": false,
+          "notes": "Retourne l'instant courant en millisecondes (GetTickCount64)."
+        },
+        {
+          "id": "f161",
+          "name": "deadlineIn",
+          "inputs": "Naturel",
+          "outputs": "Naturel",
+          "calls": [
+            "f160"
+          ],
+          "x": 995,
+          "y": 310,
+          "hidden": false,
+          "notes": "Calcule l'échéance en millisecondes située dans N secondes."
+        }
+      ],
+      "w": 1660,
+      "h": 440
+    }
+  ],
+  "arrowWidth": 0.5,
+  "textScale": 1.3
+}
